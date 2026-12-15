@@ -315,6 +315,17 @@
     padding-top:14px;
     border-top:1px dashed var(--border);
   }
+  .lectie-part.theme-verde{
+    background:var(--ok-fill);
+    border:1px solid var(--ok);
+    border-radius:12px;
+    padding:14px 16px 16px;
+    margin-top:16px;
+  }
+  .theme-verde .part-label{color:var(--ok);}
+  .theme-verde .resource{background:var(--surface); color:var(--ok); border-color:var(--ok);}
+  .theme-verde .resource:hover{background:var(--ok-fill); color:var(--ok); border-color:var(--ok);}
+  .theme-verde .resource .ext{color:var(--ok); background:var(--ok-fill);}
   .part-label{
     font-family:"IBM Plex Mono", ui-monospace, monospace;
     font-size:.74rem;
@@ -532,7 +543,7 @@
                 {label:"Fișă de lucru", ext:"PDF", href:"ix/m2/ui1/l3-fisa-de-lucru.pdf"},
                 {label:"Studiu de caz", ext:"PDF", href:"ix/m2/ui1/l3-studiu-de-caz.pdf"}
               ]},
-              {label:"Obiectivele de dezvoltare durabilă și importanța lor · L4", resources:[
+              {label:"Obiectivele de dezvoltare durabilă și importanța lor · L4", theme:"verde", resources:[
                 {label:"Schiță de lecție", ext:"PDF", href:"ix/m2/ui1/l4-schita-lectiei.pdf"},
                 {label:"Prezentare", ext:"PDF", href:"ix/m2/ui1/l4-prezentare.pdf"},
                 {label:"Fișă de lucru", ext:"PDF", href:"ix/m2/ui1/l4-fisa-de-lucru.pdf"},
@@ -1671,7 +1682,7 @@
           </div>
           ${l.resources && l.resources.length ? renderResRow(cls, m, l, l.resources, "") : ""}
           ${l.parts ? l.parts.map(p => `
-            <div class="lectie-part">
+            <div class="lectie-part${p.theme ? " theme-" + p.theme : ""}">
               <div class="part-label">${p.label}</div>
               ${renderResRow(cls, m, l, p.resources, p.label)}
             </div>
